@@ -1,41 +1,8 @@
-// src/routes/market.routes.js
-import { Router } from 'express';
+// src/routes/market.routes.js: agregar el import y la ruta de registro
 import {
-  getUsuarios,
-  getUsuario,
-  postUsuarios,
-  putUsuarios,
-  deleteUsuarios,
-  getProductos,
-  postProductos,
-  putProductos,
-  deleteProductos,
-  getProductosId,
+  // ...imports existentes
+  postRegistro,
 } from '../controllers/market.controllers.js';
 
-const router = Router();
-
-// Rutas para productos
-router.get('/productos', (req, res, next) => {
-  console.log('Endpoint /productos alcanzado');
-  next();
-}, getProductos);
-
-router.get('/productos/:id', (req, res, next) => {
-  console.log('Endpoint /productos/:id alcanzado');
-  next();
-}, getProductosId);
-
-// Rutas de CRUD para usuarios
-router.get('/usuarios', getUsuarios);
 router.post('/usuarios/login', getUsuario);
-router.post('/newusuarios', postUsuarios);
-router.put('/usuarios/:id', putUsuarios);
-router.delete('/usuarios/:id', deleteUsuarios);
-
-// Rutas de CRUD para productos
-router.post('/productos', postProductos);
-router.put('/productos/:id', putProductos);
-router.delete('/productos/:id', deleteProductos);
-
-export default router;
+router.post('/usuarios/registro', postRegistro);
